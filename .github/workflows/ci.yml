@@ -52,3 +52,14 @@ jobs:
       # kontext checks its own documentation. If this tool can't keep its own
       # docs fresh, it has no business telling anyone else to.
       - run: node dist/cli.js check --fail-on stale,orphaned
+
+  instructions:
+    # AGENTS.md says how to run the tests and where things are. mandata checks that it is still true.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install git+https://github.com/patkusch/mandata
+      - run: mandata .
