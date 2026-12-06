@@ -10,6 +10,8 @@ updates:
         patterns: ["*"]
   - package-ecosystem: npm
     directory: "/"
+    # Only raise a minimum version when the code needs it, so people are not forced onto the newest releases.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
