@@ -59,4 +59,4 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: patkusch/mandata@main
+      - uses: patkusch/mandata@v0.1.0
