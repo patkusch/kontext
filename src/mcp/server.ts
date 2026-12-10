@@ -28,7 +28,7 @@ import { findRepoRoot } from '../core/config.js';
 import { listTools, runTool } from './tools.js';
 
 const SERVER_NAME = 'kontext';
-const SERVER_VERSION = '0.1.0';
+const SERVER_VERSION = '0.2.0';
 
 /* ------------------------------------------------------------------ */
 /* stdout hygiene                                                      */

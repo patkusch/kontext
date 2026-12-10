@@ -1,6 +1,6 @@
 {
   "name": "@patkusch/kontext",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Give your markdown a lifecycle. Prove which docs are stale with git, pack fresh context for agents, and hand off state between sessions.",
   "type": "module",
   "bin": {
