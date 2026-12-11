@@ -10,3 +10,10 @@ repository-code: "https://github.com/patkusch/kontext"
 license: MIT
 version: 0.2.0
 date-released: 2026-12-10
+keywords:
+  - ai-agents
+  - cli
+  - context-engineering
+  - developer-tools
+  - documentation
+  - markdown
