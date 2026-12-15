@@ -326,6 +326,11 @@ async function run(argv: string[]): Promise<number> {
     err(c.red(`error: unknown option ${args.unknown.join(', ')}`));
     return 2;
   }
+  if (args.positionals.length > 0) {
+    err(c.red('error: handoff takes its notes with --message, so these words would be lost'));
+    err(`try: kontext handoff -m ${JSON.stringify(args.positionals.join(' '))}`);
+    return 2;
+  }
 
   const task = getString(args, 'task') ?? '';
   const message = getString(args, 'message') ?? '';

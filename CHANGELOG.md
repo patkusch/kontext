@@ -18,6 +18,7 @@ called out here under **Changed**, with what it does to documents already in the
 - `check --fail-on stale,expird` dropped the misspelt verdict with a warning, so the CI gate quietly checked less than asked. An unknown verdict is now an error. A name such as `constructor` was also mistaken for a verdict.
 - `--verify-timeout 0` gave every verify command 1 millisecond, so they all failed. A timeout below 1 is now refused.
 - `kontext check docs/` (and the same with map, doctor and init) ignored `docs/` and worked on the whole repo, which looked like the folder had been checked. Stray words are now refused.
+- `kontext handoff finish the billing retry` dropped the notes without a word. It now says to pass them with `--message`.
 
 ## [0.2.0] — 2026-12-10
 

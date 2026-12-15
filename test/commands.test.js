@@ -185,3 +185,10 @@ test('check, map, doctor and init refuse stray words instead of ignoring them', 
     assert.match(r.stderr, new RegExp(`error: ${cmd} takes options only, not "docs/"`));
   }
 });
+
+test('handoff with notes but no --message says how to pass them', () => {
+  const r = kontext(dir, 'handoff', 'finish', 'the', 'billing', 'retry');
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /handoff takes its notes with --message/);
+  assert.match(r.stderr, /kontext handoff -m "finish the billing retry"/);
+});
