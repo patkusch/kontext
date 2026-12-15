@@ -146,6 +146,10 @@ async function run(argv: string[]): Promise<number> {
   if (wantVerify) {
     const timeoutFlag = args.flags['verify-timeout'];
     const timeout = typeof timeoutFlag === 'number' ? timeoutFlag : 30_000;
+    if (timeout < 1) {
+      err(c.red('error: --verify-timeout must be 1 or more (milliseconds)'));
+      return 2;
+    }
     for (const r of reports) {
       if (!r.doc.frontmatter.verify) continue;
       const result = runVerify(root, r.doc, timeout);

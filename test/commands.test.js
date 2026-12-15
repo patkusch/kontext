@@ -169,3 +169,11 @@ test('check refuses an unknown --fail-on verdict, even next to a good one', () =
     assert.match(r.stderr, /error: unknown verdict\(s\) in --fail-on: (expird|constructor)/);
   }
 });
+
+test('check refuses a verify timeout below 1 millisecond', () => {
+  for (const ms of ['0', '-5']) {
+    const r = kontext(dir, 'check', '--verify', '--verify-timeout', ms);
+    assert.equal(r.status, 2, ms);
+    assert.match(r.stderr, /--verify-timeout must be 1 or more \(milliseconds\)/);
+  }
+});
