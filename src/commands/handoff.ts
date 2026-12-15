@@ -11,7 +11,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { KONTEXT_SPEC_VERSION, type FreshnessReport, type KontextFrontmatter } from '../types.js';
 import { loadConfig, findRepoRoot } from '../core/config.js';
@@ -410,6 +410,11 @@ async function run(argv: string[]): Promise<number> {
   const describes = [...new Set(state.changed.map((ch) => ch.path))].slice(0, 20);
   if (describes.length > 0) frontmatter.describes = describes;
 
+  if (existsSync(abs) && statSync(abs).isDirectory()) {
+    const given = getString(args, 'out') ?? relative(process.cwd(), abs);
+    err(c.red(`error: --out ${given} is a folder; give a file name, such as ${join(given, 'handoff.md')}`));
+    return 2;
+  }
   mkdirSync(dirname(abs), { recursive: true });
   writeFileSync(abs, serializeFrontmatter(frontmatter, body), 'utf8');
 

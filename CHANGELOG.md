@@ -20,6 +20,7 @@ called out here under **Changed**, with what it does to documents already in the
 - `kontext check docs/` (and the same with map, doctor and init) ignored `docs/` and worked on the whole repo, which looked like the folder had been checked. Stray words are now refused.
 - `kontext handoff finish the billing retry` dropped the notes without a word. It now says to pass them with `--message`.
 - `kontext mcp --root elsewhere` ignored the option and served the current folder. Anything after `mcp` is now refused, with a pointer to `KONTEXT_ROOT`.
+- `pack --out` or `handoff --out` pointing at a folder ended in a raw `EISDIR` error with exit code 3. It now says to give a file name, with exit code 2.
 
 ## [0.2.0] — 2026-12-10
 

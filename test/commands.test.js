@@ -201,3 +201,11 @@ test('mcp refuses options and words it does not take, before starting the server
     assert.match(r.stderr, /KONTEXT_ROOT/);
   }
 });
+
+test('pack and handoff say plainly when --out is a folder', () => {
+  for (const args of [['pack', 'login', '--out', 'docs'], ['handoff', '-m', 'hi', '--out', 'docs']]) {
+    const r = kontext(dir, ...args);
+    assert.equal(r.status, 2, args[0]);
+    assert.match(r.stderr, /error: --out docs is a folder; give a file name, such as docs\/(pack|handoff)\.md/);
+  }
+});

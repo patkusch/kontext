@@ -14,8 +14,8 @@ import { assessAll } from '../core/freshness.js';
 import { buildPack } from '../core/rank.js';
 import { type CommandDef, type FlagSpecs, getBool, getList, getNumber, getString, parseArgs } from '../util/args.js';
 import { SEP, c, err, errWrap, humanTokens, json, markGlyph, out, terminalWidth, truncatePath } from '../util/render.js';
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, isAbsolute, resolve } from 'node:path';
+import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
 
 const KINDS: DocKind[] = ['guide', 'decision', 'runbook', 'reference', 'handoff', 'index', 'spec'];
 
@@ -157,6 +157,10 @@ async function run(argv: string[]): Promise<number> {
 
   if (outPath !== undefined) {
     const abs = isAbsolute(outPath) ? outPath : resolve(process.cwd(), outPath);
+    if (existsSync(abs) && statSync(abs).isDirectory()) {
+      err(c.red(`error: --out ${outPath} is a folder; give a file name, such as ${join(outPath, 'pack.md')}`));
+      return 2;
+    }
     mkdirSync(dirname(abs), { recursive: true });
     writeFileSync(abs, body, 'utf8');
     out(abs);
