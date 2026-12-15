@@ -109,6 +109,10 @@ async function main(): Promise<number> {
         commandHelp(cmd);
         return EXIT_OK;
       }
+      err(c.red(`unknown command: ${target}`));
+      const hint = suggest(target.replace(/^-+/, ''), COMMANDS.map((x) => x.name));
+      if (hint) err(`did you mean ${c.cyan(hint)}?`);
+      return EXIT_USAGE;
     }
     topHelp();
     return first === undefined ? EXIT_OK : EXIT_OK;

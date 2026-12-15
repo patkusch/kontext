@@ -153,3 +153,11 @@ test('a folder with no markdown is reported plainly, not as a crash', () => {
     rmSync(empty, { recursive: true, force: true });
   }
 });
+
+test('help for a command that does not exist is refused with a suggestion', () => {
+  const r = kontext(dir, 'help', 'chek');
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /unknown command: chek/);
+  assert.match(r.stderr, /did you mean check\?/);
+  assert.equal(kontext(dir, 'help', 'check').status, 0);
+});
