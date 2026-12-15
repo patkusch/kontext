@@ -177,3 +177,11 @@ test('check refuses a verify timeout below 1 millisecond', () => {
     assert.match(r.stderr, /--verify-timeout must be 1 or more \(milliseconds\)/);
   }
 });
+
+test('check, map, doctor and init refuse stray words instead of ignoring them', () => {
+  for (const cmd of ['check', 'map', 'doctor', 'init']) {
+    const r = kontext(dir, cmd, 'docs/');
+    assert.equal(r.status, 2, cmd);
+    assert.match(r.stderr, new RegExp(`error: ${cmd} takes options only, not "docs/"`));
+  }
+});

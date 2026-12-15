@@ -17,6 +17,7 @@ called out here under **Changed**, with what it does to documents already in the
 - `kontext help chek` printed the general help and exited 0. It now says there is no such command and suggests the closest one.
 - `check --fail-on stale,expird` dropped the misspelt verdict with a warning, so the CI gate quietly checked less than asked. An unknown verdict is now an error. A name such as `constructor` was also mistaken for a verdict.
 - `--verify-timeout 0` gave every verify command 1 millisecond, so they all failed. A timeout below 1 is now refused.
+- `kontext check docs/` (and the same with map, doctor and init) ignored `docs/` and worked on the whole repo, which looked like the folder had been checked. Stray words are now refused.
 
 ## [0.2.0] — 2026-12-10
 

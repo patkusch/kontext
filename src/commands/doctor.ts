@@ -126,6 +126,11 @@ async function run(argv: string[]): Promise<number> {
     err(c.red(`error: unknown option ${args.unknown.join(', ')}`));
     return 2;
   }
+  if (args.positionals.length > 0) {
+    err(c.red(`error: doctor takes options only, not ${JSON.stringify(args.positionals.join(' '))}`));
+    err(c.dim('it always works on the whole repo you are in; cd into another repo to check that one'));
+    return 2;
+  }
 
   const asJson = getBool(args, 'json');
   const width = terminalWidth();
