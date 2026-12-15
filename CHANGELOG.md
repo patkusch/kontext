@@ -15,6 +15,7 @@ called out here under **Changed**, with what it does to documents already in the
 - `--json=nope` (or any value other than true, false, 1 or 0) on an on/off option was read as "on". It is now an error.
 - An empty number, such as `--budget=`, was read as 0, so the message was the puzzling "must be positive". It now says a number is expected.
 - `kontext help chek` printed the general help and exited 0. It now says there is no such command and suggests the closest one.
+- `check --fail-on stale,expird` dropped the misspelt verdict with a warning, so the CI gate quietly checked less than asked. An unknown verdict is now an error. A name such as `constructor` was also mistaken for a verdict.
 
 ## [0.2.0] — 2026-12-10
 

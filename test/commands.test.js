@@ -161,3 +161,11 @@ test('help for a command that does not exist is refused with a suggestion', () =
   assert.match(r.stderr, /did you mean check\?/);
   assert.equal(kontext(dir, 'help', 'check').status, 0);
 });
+
+test('check refuses an unknown --fail-on verdict, even next to a good one', () => {
+  for (const list of ['stale,expird', 'constructor']) {
+    const r = kontext(dir, 'check', '--fail-on', list);
+    assert.equal(r.status, 2, list);
+    assert.match(r.stderr, /error: unknown verdict\(s\) in --fail-on: (expird|constructor)/);
+  }
+});

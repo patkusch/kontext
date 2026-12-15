@@ -156,12 +156,14 @@ async function run(argv: string[]): Promise<number> {
   const overrides = getList(args, 'fail-on');
   const failOn: Freshness[] =
     overrides.length > 0
-      ? overrides.filter((v): v is Freshness => v in FRESHNESS_SEVERITY)
+      ? overrides.filter((v): v is Freshness => Object.hasOwn(FRESHNESS_SEVERITY, v))
       : config.failOn;
 
-  const badOverrides = overrides.filter((v) => !(v in FRESHNESS_SEVERITY));
+  // A typo in a CI gate must stop the build, not quietly make the gate weaker.
+  const badOverrides = overrides.filter((v) => !Object.hasOwn(FRESHNESS_SEVERITY, v));
   if (badOverrides.length > 0) {
-    err(c.yellow(`warning: ignoring unknown verdict(s) in --fail-on: ${badOverrides.join(', ')}`));
+    err(c.red(`error: unknown verdict(s) in --fail-on: ${badOverrides.join(', ')} — expected some of ${Object.keys(FRESHNESS_SEVERITY).join(', ')}`));
+    return 2;
   }
   if (overrides.length > 0 && failOn.length === 0) {
     // Silently degrading to "gate disabled" is how a CI check quietly stops working.
