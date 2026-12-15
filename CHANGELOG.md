@@ -11,6 +11,9 @@ called out here under **Changed**, with what it does to documents already in the
 
 ## [Unreleased]
 
+### Fixed
+- `--json=nope` (or any value other than true, false, 1 or 0) on an on/off option was read as "on". It is now an error.
+
 ## [0.2.0] — 2026-12-10
 
 ### Added

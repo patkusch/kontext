@@ -134,3 +134,11 @@ test('formatFlags lines up every flag, shows aliases and placeholders, and alway
   assert.ok(lines.every((l) => l.startsWith('  ')));
   assert.ok(lines.find((l) => l.includes('json output')).indexOf('json output') === col);
 });
+
+test('an on/off flag given a value other than true, false, 1 or 0 is an error, not a silent yes', () => {
+  assert.equal(parseArgs(['--json=false'], specs).flags.json, false);
+  assert.equal(parseArgs(['--json=1'], specs).flags.json, true);
+  const r = parseArgs(['--json=nope'], specs);
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0], /--json is on or off: give it no value, or true or false/);
+});

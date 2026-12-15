@@ -137,7 +137,11 @@ export function parseArgs(argv: string[], specs: FlagSpecs): ParsedArgs {
       }
       if (spec.type === 'boolean') {
         if (inline !== undefined) {
-          flags[name] = inline !== 'false' && inline !== '0';
+          if (!['true', 'false', '1', '0'].includes(inline)) {
+            errors.push(`--${name} is on or off: give it no value, or true or false (got ${JSON.stringify(inline)})`);
+          } else {
+            flags[name] = inline === 'true' || inline === '1';
+          }
         } else {
           flags[name] = !negated;
         }
