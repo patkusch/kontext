@@ -209,3 +209,10 @@ test('pack and handoff say plainly when --out is a folder', () => {
     assert.match(r.stderr, /error: --out docs is a folder; give a file name, such as docs\/(pack|handoff)\.md/);
   }
 });
+
+test('pack refuses a budget that is not a whole number of tokens', () => {
+  const r = kontext(dir, 'pack', 'login', '--budget', '1.5');
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /--budget is a number of tokens: a whole number above 0/);
+  assert.equal(kontext(dir, 'pack', 'login', '--budget', '0').status, 2);
+});

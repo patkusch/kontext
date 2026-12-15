@@ -136,8 +136,8 @@ async function run(argv: string[]): Promise<number> {
   const root = findRepoRoot(process.cwd());
   const config = loadConfig(root);
   const budget = getNumber(args, 'budget') ?? config.defaultPackBudget;
-  if (budget <= 0) {
-    err(c.red('error: --budget must be positive'));
+  if (budget <= 0 || !Number.isInteger(budget)) {
+    err(c.red('error: --budget is a number of tokens: a whole number above 0'));
     return 2;
   }
 
