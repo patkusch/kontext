@@ -55,7 +55,7 @@ const GLOBAL_FLAGS: FlagSpecs = {
 function coerce(spec: FlagSpec, raw: string, name: string, errors: string[]): FlagValue {
   if (spec.type === 'number') {
     const n = Number(raw);
-    if (!Number.isFinite(n)) {
+    if (raw.trim() === '' || !Number.isFinite(n)) {
       errors.push(`--${name} expects a number, got ${JSON.stringify(raw)}`);
       return undefined;
     }

@@ -142,3 +142,11 @@ test('an on/off flag given a value other than true, false, 1 or 0 is an error, n
   assert.equal(r.errors.length, 1);
   assert.match(r.errors[0], /--json is on or off: give it no value, or true or false/);
 });
+
+test('an empty number value is an error, not zero', () => {
+  for (const argv of [['--budget='], ['--budget', ''], ['--budget', '  ']]) {
+    const r = parseArgs(argv, specs);
+    assert.equal(r.errors.length, 1, JSON.stringify(argv));
+    assert.match(r.errors[0], /--budget expects a number, got/);
+  }
+});
