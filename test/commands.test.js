@@ -192,3 +192,12 @@ test('handoff with notes but no --message says how to pass them', () => {
   assert.match(r.stderr, /handoff takes its notes with --message/);
   assert.match(r.stderr, /kontext handoff -m "finish the billing retry"/);
 });
+
+test('mcp refuses options and words it does not take, before starting the server', () => {
+  for (const extra of [['--root', 'elsewhere'], ['extra']]) {
+    const r = kontext(dir, 'mcp', ...extra);
+    assert.equal(r.status, 2, extra.join(' '));
+    assert.match(r.stderr, /kontext mcp takes no options or words/);
+    assert.match(r.stderr, /KONTEXT_ROOT/);
+  }
+});

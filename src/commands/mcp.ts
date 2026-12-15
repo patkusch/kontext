@@ -8,6 +8,7 @@
  */
 
 import { type CommandDef } from '../util/args.js';
+import { c, err } from '../util/render.js';
 
 export const mcpCommand: CommandDef = {
   name: 'mcp',
@@ -24,7 +25,12 @@ Desktop, for one) must set KONTEXT_ROOT explicitly.
 stdout is the protocol channel and carries JSON only; all diagnostics go to
 stderr. This command never returns — stop it by closing the transport.`,
   flags: {},
-  async run(): Promise<number> {
+  async run(argv: string[]): Promise<number> {
+    if (argv.length > 0) {
+      err(c.red(`error: kontext mcp takes no options or words (got ${argv.join(' ')})`));
+      err(c.dim('to point it at another repo, set KONTEXT_ROOT=/path/to/repo'));
+      return 2;
+    }
     // Importing the module starts the server and connects the stdio transport.
     await import('../mcp/server.js');
     // The server owns the process from here. Resolving would let the CLI call
