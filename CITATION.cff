@@ -8,8 +8,8 @@ authors:
     given-names: "Patricia"
 repository-code: "https://github.com/patkusch/kontext"
 license: MIT
-version: 0.2.0
-date-released: 2026-12-10
+version: 0.2.1
+date-released: 2026-12-25
 keywords:
   - ai-agents
   - cli

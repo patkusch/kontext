@@ -11,6 +11,8 @@ called out here under **Changed**, with what it does to documents already in the
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-25
+
 ### Fixed
 - `--json=nope` (or any value other than true, false, 1 or 0) on an on/off option was read as "on". It is now an error.
 - An empty number, such as `--budget=`, was read as 0, so the message was the puzzling "must be positive". It now says a number is expected.
@@ -98,6 +100,7 @@ the version that ships to npm as `@patkusch/kontext`.
 - `describes:` globs are matched against tracked files only. Untracked code is
   invisible to the drift check, by design.
 
-[Unreleased]: https://github.com/patkusch/kontext/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/patkusch/kontext/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/patkusch/kontext/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/patkusch/kontext/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/patkusch/kontext/releases/tag/v0.1.0
